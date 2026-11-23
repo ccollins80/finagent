@@ -1,0 +1,160 @@
+{"id": "quan-001", "category": "quantitative", "query": "What was the beta of CVX relative to SPY in the first half of 2022?"}
+{"id": "quan-002", "category": "quantitative", "query": "What was the annualized return (CAGR) of GE from January 2023 to December 2025?"}
+{"id": "quan-003", "category": "quantitative", "query": "What was the total return of BA in the first half of 2022?"}
+{"id": "quan-004", "category": "quantitative", "query": "What was the maximum drawdown of GS from January 2021 to December 2023?"}
+{"id": "quan-005", "category": "quantitative", "query": "How much did LLY gain or lose in 2024?"}
+{"id": "quan-006", "category": "quantitative", "query": "How much did CVX gain or lose in the second half of 2023?"}
+{"id": "quan-007", "category": "quantitative", "query": "What was LLY's largest peak-to-trough decline in 2025?"}
+{"id": "quan-008", "category": "quantitative", "query": "What was the annualized return (CAGR) of AAPL in the first half of 2022?"}
+{"id": "quan-009", "category": "quantitative", "query": "How much did META gain or lose in 2021?"}
+{"id": "quan-010", "category": "quantitative", "query": "What was the beta of V relative to SPY in the second half of 2023?"}
+{"id": "quan-011", "category": "quantitative", "query": "How much did V gain or lose in 2024?"}
+{"id": "quan-012", "category": "quantitative", "query": "What was the Sharpe ratio of XOM over the full 2021-2025 period, assuming a 0% risk-free rate?"}
+{"id": "quan-013", "category": "quantitative", "query": "What was the Sharpe ratio of MSFT in 2023, assuming a 0% risk-free rate?"}
+{"id": "quan-014", "category": "quantitative", "query": "How much did V gain or lose in the first half of 2022?"}
+{"id": "quan-015", "category": "quantitative", "query": "What was the total return of V in 2023?"}
+{"id": "quan-016", "category": "quantitative", "query": "What was the beta of GS relative to SPY in the first half of 2022?"}
+{"id": "quan-017", "category": "quantitative", "query": "What was the annualized return (CAGR) of XOM in 2023?"}
+{"id": "quan-018", "category": "quantitative", "query": "What was the annualized return (CAGR) of MCD in the first half of 2025?"}
+{"id": "quan-019", "category": "quantitative", "query": "What was the annualized return (CAGR) of META from January 2021 to December 2023?"}
+{"id": "quan-020", "category": "quantitative", "query": "What was META's largest peak-to-trough decline from January 2023 to December 2025?"}
+{"id": "quan-021", "category": "quantitative", "query": "What was the beta of GE relative to SPY in 2025?"}
+{"id": "quan-022", "category": "quantitative", "query": "What was the beta of AAPL relative to SPY in 2021?"}
+{"id": "quan-023", "category": "quantitative", "query": "What was the beta of MCD relative to SPY in 2022?"}
+{"id": "quan-024", "category": "quantitative", "query": "What was the total return of NVDA in the first half of 2022?"}
+{"id": "quan-025", "category": "quantitative", "query": "What was AMZN's largest peak-to-trough decline from January 2021 to December 2023?"}
+{"id": "quan-026", "category": "quantitative", "query": "What was AMZN's largest peak-to-trough decline in 2021?"}
+{"id": "quan-027", "category": "quantitative", "query": "What was the total return of KO in 2025?"}
+{"id": "quan-028", "category": "quantitative", "query": "What was the annualized volatility of BAC in 2021?"}
+{"id": "quan-029", "category": "quantitative", "query": "What was NKE's largest peak-to-trough decline from January 2023 to December 2025?"}
+{"id": "quan-030", "category": "quantitative", "query": "Calculate the annualized volatility of NKE's daily returns from January 2023 to December 2025."}
+{"id": "quan-031", "category": "quantitative", "query": "What was the annualized return (CAGR) of WMT from January 2021 to December 2023?"}
+{"id": "quan-032", "category": "quantitative", "query": "What was the Sharpe ratio of UNH in 2025, assuming a 0% risk-free rate?"}
+{"id": "quan-033", "category": "quantitative", "query": "What was the Sharpe ratio of V in 2022, assuming a 0% risk-free rate?"}
+{"id": "quan-034", "category": "quantitative", "query": "Calculate the annualized volatility of NKE's daily returns in 2021."}
+{"id": "quan-035", "category": "quantitative", "query": "What was the annualized volatility of XOM from January 2021 to December 2023?"}
+{"id": "quan-036", "category": "quantitative", "query": "What was GS's largest peak-to-trough decline in the first half of 2025?"}
+{"id": "quan-037", "category": "quantitative", "query": "What was the annualized volatility of CVX over the full 2021-2025 period?"}
+{"id": "quan-038", "category": "quantitative", "query": "What was the maximum drawdown of GE from January 2021 to December 2023?"}
+{"id": "quan-039", "category": "quantitative", "query": "What was the annualized return (CAGR) of GS in 2025?"}
+{"id": "quan-040", "category": "quantitative", "query": "What was the beta of BAC relative to SPY in 2022?"}
+{"id": "quan-041", "category": "quantitative", "query": "What was the Sharpe ratio of CVX over the full 2021-2025 period, assuming a 0% risk-free rate?"}
+{"id": "quan-042", "category": "quantitative", "query": "What was the annualized volatility of TSLA in the second half of 2023?"}
+{"id": "quan-043", "category": "quantitative", "query": "What was the annualized return (CAGR) of NVDA in 2022?"}
+{"id": "quan-044", "category": "quantitative", "query": "What was the annualized return (CAGR) of BA in 2023?"}
+{"id": "quan-045", "category": "quantitative", "query": "How much did UNH gain or lose in 2024?"}
+{"id": "quan-046", "category": "quantitative", "query": "What was the Sharpe ratio of NKE in the second half of 2023, assuming a 0% risk-free rate?"}
+{"id": "quan-047", "category": "quantitative", "query": "What was the maximum drawdown of KO in 2025?"}
+{"id": "quan-048", "category": "quantitative", "query": "What was the Sharpe ratio of TSLA over the full 2021-2025 period, assuming a 0% risk-free rate?"}
+{"id": "quan-049", "category": "quantitative", "query": "What was the annualized return (CAGR) of NVDA in 2021?"}
+{"id": "quan-050", "category": "quantitative", "query": "What was the annualized return (CAGR) of MSFT in 2022?"}
+{"id": "quan-051", "category": "quantitative", "query": "How much did CVX gain or lose in 2022?"}
+{"id": "quan-052", "category": "quantitative", "query": "What was LLY's largest peak-to-trough decline in the first half of 2022?"}
+{"id": "quan-053", "category": "quantitative", "query": "What was the annualized return (CAGR) of KO in the second half of 2023?"}
+{"id": "quan-054", "category": "quantitative", "query": "What was the beta of KO relative to SPY in 2024?"}
+{"id": "quan-055", "category": "quantitative", "query": "What was the maximum drawdown of NVDA in 2021?"}
+{"id": "quan-056", "category": "quantitative", "query": "What was the total return of GS in the first half of 2022?"}
+{"id": "quan-057", "category": "quantitative", "query": "What was the Sharpe ratio of MCD in 2023, assuming a 0% risk-free rate?"}
+{"id": "quan-058", "category": "quantitative", "query": "What was the Sharpe ratio of BA in 2024, assuming a 0% risk-free rate?"}
+{"id": "quan-059", "category": "quantitative", "query": "What was the beta of CAT relative to SPY in the first half of 2022?"}
+{"id": "quan-060", "category": "quantitative", "query": "What was the beta of BAC relative to SPY in 2025?"}
+{"id": "quan-061", "category": "quantitative", "query": "How much did PEP gain or lose in the second half of 2023?"}
+{"id": "quan-062", "category": "quantitative", "query": "What was the annualized return (CAGR) of TSLA in 2021?"}
+{"id": "quan-063", "category": "quantitative", "query": "What was the total return of CAT from January 2023 to December 2025?"}
+{"id": "quan-064", "category": "quantitative", "query": "What was the annualized return (CAGR) of GOOGL in 2021?"}
+{"id": "quan-065", "category": "quantitative", "query": "How much did GS gain or lose in 2023?"}
+{"id": "quan-066", "category": "quantitative", "query": "Calculate the annualized volatility of PFE's daily returns in 2022."}
+{"id": "quan-067", "category": "quantitative", "query": "What was the annualized return (CAGR) of BA in 2021?"}
+{"id": "quan-068", "category": "quantitative", "query": "What was the Sharpe ratio of CVX in 2025, assuming a 0% risk-free rate?"}
+{"id": "quan-069", "category": "quantitative", "query": "How much did MCD gain or lose in the first half of 2025?"}
+{"id": "quan-070", "category": "quantitative", "query": "What was the Sharpe ratio of PEP in 2024, assuming a 0% risk-free rate?"}
+{"id": "quan-071", "category": "quantitative", "query": "What was the correlation of daily returns between BA and MCD in 2023?"}
+{"id": "quan-072", "category": "quantitative", "query": "What was the correlation of daily returns between TSLA and GE in the second half of 2023?"}
+{"id": "quan-073", "category": "quantitative", "query": "What was the correlation of daily returns between MSFT and KO in 2023?"}
+{"id": "quan-074", "category": "quantitative", "query": "What was the correlation of daily returns between AMZN and META in the first half of 2022?"}
+{"id": "quan-075", "category": "quantitative", "query": "What was the correlation of daily returns between JNJ and BAC in 2025?"}
+{"id": "quan-076", "category": "quantitative", "query": "What was the correlation of daily returns between AAPL and BAC in the second half of 2023?"}
+{"id": "quan-077", "category": "quantitative", "query": "What was the correlation of daily returns between CAT and BAC in 2025?"}
+{"id": "quan-078", "category": "quantitative", "query": "What was LLY's 50-day simple moving average price as of 2023-12-29?"}
+{"id": "quan-079", "category": "quantitative", "query": "What was JPM's 200-day simple moving average price as of 2023-12-29?"}
+{"id": "quan-080", "category": "quantitative", "query": "What was LLY's 200-day simple moving average price as of 2022-06-30?"}
+{"id": "mult-001", "category": "multi_step", "query": "Which had the higher total return in the second half of 2023: GE or WMT?"}
+{"id": "mult-002", "category": "multi_step", "query": "Among XOM, V, CAT, MCD, which stock had the highest Sharpe ratio over the full 2021-2025 period?"}
+{"id": "mult-003", "category": "multi_step", "query": "Among AMZN, GOOGL, AAPL, which stock had the lowest beta in 2022?"}
+{"id": "mult-004", "category": "multi_step", "query": "By how many percentage points did LLY's total return exceed PFE's in the first half of 2025? (Give a negative number if it was lower.)"}
+{"id": "mult-005", "category": "multi_step", "query": "Of MSFT, XOM, V, which delivered the best risk-adjusted return in the second half of 2023, measured by Sharpe ratio, and what was that Sharpe ratio?"}
+{"id": "mult-006", "category": "multi_step", "query": "Which had the higher annualized return over the full 2021-2025 period: PEP or AMZN?"}
+{"id": "mult-007", "category": "multi_step", "query": "Among JPM, XOM, NVDA, MCD, which stock had the largest maximum drawdown (peak-to-trough decline) from January 2021 to December 2023?"}
+{"id": "mult-008", "category": "multi_step", "query": "Among PEP, WMT, NKE, BA, which stock had the lowest Sharpe ratio in 2023?"}
+{"id": "mult-009", "category": "multi_step", "query": "By how many percentage points did WMT's annualized return exceed MSFT's over the full 2021-2025 period? (Give a negative number if it was lower.)"}
+{"id": "mult-010", "category": "multi_step", "query": "Of V, PFE, JNJ, which delivered the best risk-adjusted return over the full 2021-2025 period, measured by Sharpe ratio, and what was that Sharpe ratio?"}
+{"id": "mult-011", "category": "multi_step", "query": "Which had the larger maximum drawdown (deeper peak-to-trough decline) in the first half of 2022: PFE or CVX?"}
+{"id": "mult-012", "category": "multi_step", "query": "Among WMT, PEP, KO, MSFT, PFE, which stock had the highest beta from January 2023 to December 2025?"}
+{"id": "mult-013", "category": "multi_step", "query": "Among TSLA, XOM, LLY, AMZN, META, which stock had the lowest Sharpe ratio in 2022?"}
+{"id": "mult-014", "category": "multi_step", "query": "By how many percentage points did UNH's annualized volatility exceed JNJ's in 2025? (Give a negative number if it was lower.)"}
+{"id": "mult-015", "category": "multi_step", "query": "Of PEP, MCD, PFE, which delivered the best risk-adjusted return from January 2021 to December 2023, measured by Sharpe ratio, and what was that Sharpe ratio?"}
+{"id": "mult-016", "category": "multi_step", "query": "Which had the higher Sharpe ratio in 2022: BA or AAPL?"}
+{"id": "mult-017", "category": "multi_step", "query": "Among LLY, NVDA, BA, GOOGL, GE, which stock had the highest annualized return in 2021?"}
+{"id": "mult-018", "category": "multi_step", "query": "Among JNJ, GS, NVDA, which stock had the lowest total return from January 2023 to December 2025?"}
+{"id": "mult-019", "category": "multi_step", "query": "By how many percentage points did PFE's total return exceed AMZN's in 2023? (Give a negative number if it was lower.)"}
+{"id": "mult-020", "category": "multi_step", "query": "Of JNJ, GE, NKE, which delivered the best risk-adjusted return in 2022, measured by Sharpe ratio, and what was that Sharpe ratio?"}
+{"id": "mult-021", "category": "multi_step", "query": "Which had the higher annualized return in 2021: XOM or WMT?"}
+{"id": "mult-022", "category": "multi_step", "query": "Among KO, BAC, BA, UNH, XOM, which stock had the highest total return in 2021?"}
+{"id": "mult-023", "category": "multi_step", "query": "Among GS, CVX, LLY, NVDA, which stock had the lowest total return in the second half of 2023?"}
+{"id": "mult-024", "category": "multi_step", "query": "By how many percentage points did GOOGL's annualized return exceed TSLA's over the full 2021-2025 period? (Give a negative number if it was lower.)"}
+{"id": "mult-025", "category": "multi_step", "query": "Of PEP, NKE, MCD, which delivered the best risk-adjusted return in 2023, measured by Sharpe ratio, and what was that Sharpe ratio?"}
+{"id": "mult-026", "category": "multi_step", "query": "Which had the higher total return in the second half of 2023: AAPL or PFE?"}
+{"id": "mult-027", "category": "multi_step", "query": "Among AMZN, NVDA, LLY, which stock had the highest beta in 2025?"}
+{"id": "mult-028", "category": "multi_step", "query": "Among JNJ, AMZN, AAPL, which stock had the lowest annualized return in the first half of 2025?"}
+{"id": "mult-029", "category": "multi_step", "query": "By how many percentage points was NKE's maximum drawdown deeper than GE's from January 2021 to December 2023? (Give a negative number if NKE's decline was smaller.)"}
+{"id": "mult-030", "category": "multi_step", "query": "Of KO, TSLA, V, which delivered the best risk-adjusted return from January 2021 to December 2023, measured by Sharpe ratio, and what was that Sharpe ratio?"}
+{"id": "mult-031", "category": "multi_step", "query": "Which had the higher annualized volatility in 2024: JNJ or GS?"}
+{"id": "mult-032", "category": "multi_step", "query": "Among AAPL, MCD, BAC, which stock had the highest annualized return in 2024?"}
+{"id": "mult-033", "category": "multi_step", "query": "Among GS, MCD, NVDA, BA, which stock had the lowest total return in 2025?"}
+{"id": "mult-034", "category": "multi_step", "query": "By how many percentage points did TSLA's total return exceed V's from January 2021 to December 2023? (Give a negative number if it was lower.)"}
+{"id": "mult-035", "category": "multi_step", "query": "Of GE, PEP, KO, which delivered the best risk-adjusted return in 2023, measured by Sharpe ratio, and what was that Sharpe ratio?"}
+{"id": "mult-036", "category": "multi_step", "query": "Which had the higher annualized return from January 2021 to December 2023: TSLA or NVDA?"}
+{"id": "mult-037", "category": "multi_step", "query": "Among NKE, GOOGL, MCD, which stock had the highest annualized volatility in 2025?"}
+{"id": "mult-038", "category": "multi_step", "query": "Among KO, GE, MCD, MSFT, UNH, which stock had the smallest maximum drawdown (peak-to-trough decline) in the first half of 2025?"}
+{"id": "mult-039", "category": "multi_step", "query": "By how many percentage points did GE's total return exceed MSFT's in the second half of 2023? (Give a negative number if it was lower.)"}
+{"id": "mult-040", "category": "multi_step", "query": "Of JPM, MSFT, MCD, which delivered the best risk-adjusted return in 2023, measured by Sharpe ratio, and what was that Sharpe ratio?"}
+{"id": "inte-001", "category": "interpretation", "query": "In 2023, MCD had annualized volatility of 13.9% and XOM had 25.1%. Which was the riskier holding, and what does that difference imply for position sizing?"}
+{"id": "inte-002", "category": "interpretation", "query": "From january 2023 to december 2025, TSLA returned 265.1% with a Sharpe ratio of 1.02, while META returned 452.4% with a Sharpe ratio of 1.69. Which had better risk-adjusted performance, and why can that differ from which had the higher raw return?"}
+{"id": "inte-003", "category": "interpretation", "query": "AMZN had a beta of 1.04 versus SPY in 2021. Explain what this means for how AMZN tends to move relative to the market."}
+{"id": "inte-004", "category": "interpretation", "query": "The correlation of daily returns between BA and PFE in 2021 was -0.05. How much diversification benefit would holding both provide?"}
+{"id": "inte-005", "category": "interpretation", "query": "In 2021, META had annualized volatility of 29.6% and GOOGL had 24.3%. Which was the riskier holding, and what does that difference imply for position sizing?"}
+{"id": "inte-006", "category": "interpretation", "query": "In 2024, AMZN returned 44.4% with a Sharpe ratio of 1.45, while XOM returned 11.3% with a Sharpe ratio of 0.65. Which had better risk-adjusted performance, and why can that differ from which had the higher raw return?"}
+{"id": "inte-007", "category": "interpretation", "query": "GS had a beta of 1.09 versus SPY over the full 2021-2025 period. Explain what this means for how GS tends to move relative to the market."}
+{"id": "inte-008", "category": "interpretation", "query": "The correlation of daily returns between GOOGL and NVDA in the first half of 2025 was 0.59. How much diversification benefit would holding both provide?"}
+{"id": "inte-009", "category": "interpretation", "query": "In 2024, BAC had annualized volatility of 22.7% and KO had 12.8%. Which was the riskier holding, and what does that difference imply for position sizing?"}
+{"id": "inte-010", "category": "interpretation", "query": "In the second half of 2023, GE returned 16.4% with a Sharpe ratio of 1.41, while PFE returned -19.6% with a Sharpe ratio of -1.64. Which had better risk-adjusted performance, and why can that differ from which had the higher raw return?"}
+{"id": "inte-011", "category": "interpretation", "query": "NVDA had a beta of 1.87 versus SPY in 2025. Explain what this means for how NVDA tends to move relative to the market."}
+{"id": "inte-012", "category": "interpretation", "query": "The correlation of daily returns between NVDA and CVX from January 2023 to December 2025 was 0.09. How much diversification benefit would holding both provide?"}
+{"id": "inte-013", "category": "interpretation", "query": "In the first half of 2022, BA had annualized volatility of 51.2% and BAC had 33.6%. Which was the riskier holding, and what does that difference imply for position sizing?"}
+{"id": "inte-014", "category": "interpretation", "query": "In 2021, AMZN returned 4.6% with a Sharpe ratio of 0.31, while V returned 0.1% with a Sharpe ratio of 0.13. Which had better risk-adjusted performance, and why can that differ from which had the higher raw return?"}
+{"id": "inte-015", "category": "interpretation", "query": "LLY had a beta of 0.63 versus SPY from January 2023 to December 2025. Explain what this means for how LLY tends to move relative to the market."}
+{"id": "inte-016", "category": "interpretation", "query": "The correlation of daily returns between GS and MCD in 2022 was 0.50. How much diversification benefit would holding both provide?"}
+{"id": "inte-017", "category": "interpretation", "query": "From january 2021 to december 2023, KO had annualized volatility of 16.2% and NVDA had 53.0%. Which was the riskier holding, and what does that difference imply for position sizing?"}
+{"id": "inte-018", "category": "interpretation", "query": "In 2025, JNJ returned 47.5% with a Sharpe ratio of 2.10, while GE returned 85.7% with a Sharpe ratio of 2.21. Which had better risk-adjusted performance, and why can that differ from which had the higher raw return?"}
+{"id": "inte-019", "category": "interpretation", "query": "BA had a beta of 1.35 versus SPY in the first half of 2022. Explain what this means for how BA tends to move relative to the market."}
+{"id": "inte-020", "category": "interpretation", "query": "The correlation of daily returns between CAT and NVDA in the first half of 2022 was 0.35. How much diversification benefit would holding both provide?"}
+{"id": "inte-021", "category": "interpretation", "query": "In the second half of 2023, NKE had annualized volatility of 28.4% and CAT had 27.8%. Which was the riskier holding, and what does that difference imply for position sizing?"}
+{"id": "inte-022", "category": "interpretation", "query": "In 2022, MCD returned 0.5% with a Sharpe ratio of 0.12, while GOOGL returned -39.1% with a Sharpe ratio of -1.09. Which had better risk-adjusted performance, and why can that differ from which had the higher raw return?"}
+{"id": "inte-023", "category": "interpretation", "query": "LLY had a beta of 0.44 versus SPY in 2023. Explain what this means for how LLY tends to move relative to the market."}
+{"id": "inte-024", "category": "interpretation", "query": "The correlation of daily returns between PFE and JPM in 2023 was 0.18. How much diversification benefit would holding both provide?"}
+{"id": "mixe-001", "category": "mixed", "query": "Calculate BA's total return and maximum drawdown in 2023, then assess whether the return adequately compensated investors for the drawdown risk they bore."}
+{"id": "mixe-002", "category": "mixed", "query": "Compute BA's annualized volatility and beta to SPY from January 2021 to December 2023. Is BA's risk mostly market-driven or company-specific? Explain your reasoning."}
+{"id": "mixe-003", "category": "mixed", "query": "Calculate MCD's total return and maximum drawdown in 2023, then assess whether the return adequately compensated investors for the drawdown risk they bore."}
+{"id": "mixe-004", "category": "mixed", "query": "Compute UNH's annualized volatility and beta to SPY in the first half of 2025. Is UNH's risk mostly market-driven or company-specific? Explain your reasoning."}
+{"id": "mixe-005", "category": "mixed", "query": "Calculate LLY's total return and maximum drawdown in 2024, then assess whether the return adequately compensated investors for the drawdown risk they bore."}
+{"id": "mixe-006", "category": "mixed", "query": "Compute PFE's annualized volatility and beta to SPY in the second half of 2023. Is PFE's risk mostly market-driven or company-specific? Explain your reasoning."}
+{"id": "mixe-007", "category": "mixed", "query": "Calculate KO's total return and maximum drawdown in the first half of 2022, then assess whether the return adequately compensated investors for the drawdown risk they bore."}
+{"id": "mixe-008", "category": "mixed", "query": "Compute MSFT's annualized volatility and beta to SPY in 2022. Is MSFT's risk mostly market-driven or company-specific? Explain your reasoning."}
+{"id": "mixe-009", "category": "mixed", "query": "Calculate XOM's total return and maximum drawdown in 2023, then assess whether the return adequately compensated investors for the drawdown risk they bore."}
+{"id": "mixe-010", "category": "mixed", "query": "Compute V's annualized volatility and beta to SPY in 2025. Is V's risk mostly market-driven or company-specific? Explain your reasoning."}
+{"id": "mixe-011", "category": "mixed", "query": "Calculate KO's total return and maximum drawdown in 2023, then assess whether the return adequately compensated investors for the drawdown risk they bore."}
+{"id": "mixe-012", "category": "mixed", "query": "Compute PEP's annualized volatility and beta to SPY in 2021. Is PEP's risk mostly market-driven or company-specific? Explain your reasoning."}
+{"id": "mixe-013", "category": "mixed", "query": "Calculate V's total return and maximum drawdown from January 2023 to December 2025, then assess whether the return adequately compensated investors for the drawdown risk they bore."}
+{"id": "mixe-014", "category": "mixed", "query": "Compute MSFT's annualized volatility and beta to SPY from January 2023 to December 2025. Is MSFT's risk mostly market-driven or company-specific? Explain your reasoning."}
+{"id": "mixe-015", "category": "mixed", "query": "Calculate AAPL's total return and maximum drawdown from January 2021 to December 2023, then assess whether the return adequately compensated investors for the drawdown risk they bore."}
+{"id": "mixe-016", "category": "mixed", "query": "Compute AAPL's annualized volatility and beta to SPY in 2024. Is AAPL's risk mostly market-driven or company-specific? Explain your reasoning."}

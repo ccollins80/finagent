@@ -1,0 +1,15 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Local secrets / configs (never commit keys)
+.env
+OAI_CONFIG_LIST
+config_api_keys
+
+# FinRobot's local code-execution scratch folder
+coding/
+
+# Claude Code local settings
+.claude/settings.local.json

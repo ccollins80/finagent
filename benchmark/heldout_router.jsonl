@@ -1,0 +1,20 @@
+{"query": "How volatile was NVDA during 2024? Give the annualized figure.", "expected_route": "tool_only", "note": "different verb form"}
+{"query": "TSLA total return Q3 2023", "expected_route": "tool_only", "note": "terse, quarter"}
+{"query": "What's AMZN's CAGR between Jan 2021 and Dec 2025?", "expected_route": "tool_only", "note": "'between X and Y' month range"}
+{"query": "Max drawdown for META over 2022?", "expected_route": "tool_only", "note": "terse"}
+{"query": "Give me the Sharpe ratio of JPM for 2023 (rf = 0).", "expected_route": "tool_only", "note": "parenthetical"}
+{"query": "Beta of LLY vs the S&P 500 in 2025", "expected_route": "tool_only", "note": "'vs' as benchmark, not comparison"}
+{"query": "How correlated were KO and PEP in 2022?", "expected_route": "tool_only", "note": "adjective form"}
+{"query": "What did WMT return in the second half of 2024?", "expected_route": "tool_only", "note": "verb 'return'"}
+{"query": "50-day moving average of MSFT on 2024-03-28", "expected_route": "tool_only", "note": "terse SMA"}
+{"query": "How much did Pfizer stock fall in 2023?", "expected_route": "tool_only", "note": "company name instead of ticker"}
+{"query": "AAPL's Sharpe ratio was 1.45 in 2023 while MSFT's was 1.95. What does that tell an investor?", "expected_route": "small_llm", "note": "stats given"}
+{"query": "If a stock has a beta of 0.4, how would it likely behave in a market crash?", "expected_route": "small_llm", "note": "hypothetical, stats given"}
+{"query": "XOM's max drawdown was -25% and its total return was 10% in 2023. Was the risk worth it?", "expected_route": "small_llm", "note": "stats given"}
+{"query": "What does a correlation of 0.9 between two stocks imply for diversification?", "expected_route": "small_llm", "note": "conceptual with number"}
+{"query": "Explain the difference between volatility and maximum drawdown.", "expected_route": "small_llm", "note": "pure concept, no data needed"}
+{"query": "Which was riskier in 2022, BAC or GS, by annualized volatility?", "expected_route": "tool_llm", "note": "comparison"}
+{"query": "Rank AAPL, MSFT, GOOGL by total return in 2024.", "expected_route": "tool_llm", "note": "ranking"}
+{"query": "Compute CAT's beta and volatility for 2023 and say whether its risk was mostly market-driven.", "expected_route": "tool_llm", "note": "compute + reason"}
+{"query": "Compare the 2024 drawdowns of BA and GE and explain the gap.", "expected_route": "tool_llm", "note": "comparison + explanation"}
+{"query": "Did NVDA outperform the market (SPY) in 2023, and by how much?", "expected_route": "tool_llm", "note": "two computations + comparison"}

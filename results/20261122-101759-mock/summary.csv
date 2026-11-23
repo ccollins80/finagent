@@ -1,0 +1,5 @@
+system,n,graded,accuracy,acc_quantitative,acc_multi_step,acc_interpretation,acc_mixed,rubric_pending,errors,mean_latency_s,median_latency_s,total_cost_usd,cost_per_query_usd,mean_llm_calls,routes,router_accuracy,cheap_route_share,cheap_route_accuracy
+finagent,160,136,0.5882352941176471,1.0,0.0,,0.0,24,0,0.002084375,0.00015000000000000001,0.457494,0.0028593375,0.5,"{""tool_only"": 80, ""tool_llm"": 56, ""small_llm"": 24}",1.0,0.65,1.0
+large_only,160,136,0.0,0.0,0.0,,0.0,24,0,0.0,0.0,0.603496,0.00377185,1,,,,
+small_only,160,136,0.0,0.0,0.0,,0.0,24,0,0.0,0.0,0.015089,9.430625e-05,1,,,,
+tool_llm_only,160,136,0.5882352941176471,1.0,0.0,,0.0,24,0,0.001035,0.00015000000000000001,2.135128,0.01334455,1.5,,,,
