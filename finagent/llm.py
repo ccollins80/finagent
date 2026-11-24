@@ -27,6 +27,16 @@ PRICES = {
 }
 EFFORT = {SMALL_MODEL: "low", LARGE_MODEL: "medium"}  # set explicitly; tune later
 MAX_TOOL_ROUNDS = 8
+WEB_SEARCH_USD = 0.01          # Claude web search: $10 per 1,000 searches, plus tokens
+MAX_PAUSE_CONTINUATIONS = 5    # server-side tool loops can pause; resume at most this many times
+# Per-question budget for the web baseline. Uncapped, one pilot question ran 27 searches and read
+# 864K tokens ($3.87). A cap of 5 searches + 5 page fetches is a realistic assistant budget;
+# state it in the report. (Pilot without the cap: results/20261122-224234.)
+WEB_MAX_USES = 5
+WEB_TOOLS = [
+    {"type": "web_search_20260209", "name": "web_search", "max_uses": WEB_MAX_USES},
+    {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": WEB_MAX_USES},
+]
 
 
 def is_mock() -> bool:
@@ -47,6 +57,7 @@ class LLMUsage:
     cost: float = 0.0
     models: list[str] = field(default_factory=list)
     tool_calls: list[dict] = field(default_factory=list)
+    web_searches: int = 0
 
     def add(self, model: str, inp: int, out: int):
         self.llm_calls += 1
@@ -54,6 +65,10 @@ class LLMUsage:
         self.output_tokens += out
         self.cost += cost_usd(model, inp, out)
         self.models.append(model)
+
+    def add_searches(self, n: int):
+        self.web_searches += n
+        self.cost += n * WEB_SEARCH_USD
 
 
 _client = None
@@ -126,6 +141,50 @@ def chat_with_tools(model: str, system: str, user: str, tool_specs: list, call_t
                                 "content": f"Error: {e}", "is_error": True})
         messages.append({"role": "user", "content": results})  # all results in ONE message
     return "[stopped: too many tool rounds]"
+
+
+def _final_text(content) -> str:
+    """The answer the model wrote AFTER its last search/fetch result.
+
+    With server-side web tools, one response interleaves text ("Let me search for..."),
+    tool calls and tool results. Only the text after the last result is the answer;
+    grading the preamble would be unfair. Citation-bearing text arrives split into
+    several consecutive blocks, so they are joined without separators."""
+    last_result = max((i for i, b in enumerate(content) if b.type.endswith("tool_result")), default=-1)
+    tail = "".join(b.text for b in content[last_result + 1:] if b.type == "text").strip()
+    return tail or "".join(b.text for b in content if b.type == "text").strip()
+
+
+def _searches_in(resp) -> int:
+    stu = getattr(resp.usage, "server_tool_use", None)
+    return int(getattr(stu, "web_search_requests", 0) or 0) if stu else 0
+
+
+def chat_with_web(model: str, system: str, user: str, usage: LLMUsage, mock: bool | None = None) -> str:
+    """Single question answered with Claude's built-in web search + web fetch (no FinAgent tools).
+
+    The search loop runs on Anthropic's side. If it hits its iteration limit the response
+    stops with `pause_turn`; we re-send the conversation and the server resumes."""
+    if mock if mock is not None else is_mock():
+        out = "MOCK ANSWER: placeholder web-search answer."
+        usage.add(model, _est_tokens(system, user) + 15000, 400)  # search results are token-heavy
+        usage.add_searches(2)
+        return out
+
+    messages = [{"role": "user", "content": user}]
+    assistant_content = []  # everything the model produced so far, across pauses
+    for _ in range(MAX_PAUSE_CONTINUATIONS + 1):
+        resp = _create(model, system, messages, WEB_TOOLS)
+        usage.add(resp.model, resp.usage.input_tokens, resp.usage.output_tokens)
+        usage.add_searches(_searches_in(resp))
+        if resp.stop_reason == "refusal":
+            return "[refused]"
+        assistant_content += list(resp.content)
+        if resp.stop_reason != "pause_turn":
+            return _final_text(assistant_content)
+        # resume: re-send the question plus all prior assistant output; the server continues
+        messages = [{"role": "user", "content": user}, {"role": "assistant", "content": assistant_content}]
+    return _final_text(assistant_content) or "[stopped: too many pauses]"
 
 
 # ----------------------------------------------------------------------- mock

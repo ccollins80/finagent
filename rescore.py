@@ -16,7 +16,8 @@ from pathlib import Path
 from finagent.scoring import score
 from run_eval import QUERIES, summarise, to_markdown
 
-ORDER = ("finagent", "tool_llm_only", "large_only", "small_only", "fingpt", "finrobot")
+ORDER = ("finagent", "tool_llm_only", "web_llm_only", "large_only", "small_only",
+         "llama2_base", "fingpt", "fingpt_qa", "finrobot")
 
 
 def mcnemar_exact(only_a: int, only_b: int) -> float:

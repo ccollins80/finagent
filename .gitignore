@@ -13,3 +13,6 @@ coding/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Exported presentation decks (kept out of the repository)
+*.pptx

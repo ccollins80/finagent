@@ -24,7 +24,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from finagent.agent import SYSTEMS, run
+from finagent.agent import DEFAULT_SYSTEMS, SYSTEMS, run
 from finagent.router import ROUTE_COST_RANK
 from finagent.scoring import score
 
@@ -78,6 +78,8 @@ def summarise(system, records):
         "cost_per_query_usd": sum(r["cost_usd"] for r in records) / max(1, len(records)),
         "mean_llm_calls": statistics.mean(r["llm_calls"] for r in records) if records else None,
     }
+    if any(r.get("web_searches") for r in records):
+        row["mean_web_searches"] = statistics.mean(r.get("web_searches", 0) for r in records)
     if system == "finagent":
         routes = Counter(r["route"] for r in records)
         row["routes"] = dict(routes)
@@ -127,7 +129,10 @@ def to_markdown(rows, mock):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--systems", nargs="+", default=list(SYSTEMS), choices=SYSTEMS)
+    ap.add_argument("--systems", nargs="+", default=list(DEFAULT_SYSTEMS), choices=SYSTEMS,
+                    help="default: the 4 internal systems; add web_llm_only explicitly")
+    ap.add_argument("--into", type=Path, default=None,
+                    help="write into an existing results folder and re-summarise all its systems")
     ap.add_argument("--categories", nargs="+", default=list(CATEGORIES), choices=CATEGORIES)
     ap.add_argument("--sample", type=int, default=0, help="stratified subset size (0 = all)")
     ap.add_argument("--seed", type=int, default=6220)
@@ -136,8 +141,16 @@ def main():
     args = ap.parse_args()
 
     items = load_items(args.categories, args.sample, args.seed)
-    out_dir = ROOT / "results" / (time.strftime("%Y%m%d-%H%M%S") + ("-mock" if args.mock else ""))
-    out_dir.mkdir(parents=True, exist_ok=True)
+    if args.into:
+        out_dir = args.into if args.into.is_absolute() else ROOT / args.into
+        if not out_dir.is_dir():
+            raise SystemExit(f"--into folder not found: {out_dir}")
+        clash = [s for s in args.systems if (out_dir / f"{s}.jsonl").exists()]
+        if clash:
+            raise SystemExit(f"{out_dir.name} already has results for {clash}; refusing to overwrite")
+    else:
+        out_dir = ROOT / "results" / (time.strftime("%Y%m%d-%H%M%S") + ("-mock" if args.mock else ""))
+        out_dir.mkdir(parents=True, exist_ok=True)
     print(f"{len(items)} queries x {len(args.systems)} systems -> {out_dir}"
           + ("  [MOCK]" if args.mock else "  [LIVE API - this costs money]"))
 
@@ -153,6 +166,12 @@ def main():
         print(f"  {system:<14} acc {fmt(row['accuracy'], 'pct'):>6}  "
               f"cost {fmt(row['total_cost_usd'], 'usd'):>9}  errors {row['errors']}  "
               f"({time.perf_counter() - t0:.0f}s)")
+
+    if args.into:  # re-summarise every system in the folder, not just the ones run now
+        import rescore
+        print()
+        rescore.main(out_dir)
+        return
 
     import csv
     keys = sorted({k for r in rows for k in r}, key=lambda k: list(rows[0]).index(k) if k in rows[0] else 99)

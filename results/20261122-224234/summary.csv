@@ -1,0 +1,2 @@
+system,n,graded,accuracy,acc_quantitative,acc_multi_step,acc_interpretation,acc_mixed,rubric_pending,errors,mean_latency_s,median_latency_s,total_cost_usd,cost_per_query_usd,mean_llm_calls,mean_web_searches
+web_llm_only,5,4,0.5,0.5,1.0,,0.0,1,0,67.47524,65.2368,5.246528,1.0493055999999998,1,9

@@ -18,7 +18,8 @@ from .data import load_prices
 from .router import route
 from .tools import TOOL_SPECS, available_tickers, call_tool
 
-SYSTEMS = ("finagent", "large_only", "small_only", "tool_llm_only")
+SYSTEMS = ("finagent", "large_only", "small_only", "tool_llm_only", "web_llm_only")
+DEFAULT_SYSTEMS = SYSTEMS[:4]  # web_llm_only is opt-in: it is the most expensive per query
 
 
 def _dataset_note() -> str:
@@ -45,6 +46,18 @@ SMALL_SYSTEM = ("You are a concise financial analyst. Answer using the statistic
 NO_TOOL_SYSTEM = ("You are a financial analyst. Answer the question directly. If it asks for a "
                   "number or a ticker, always give a specific one (your best estimate if unsure). "
                   + FORMAT_RULES)
+# Same conventions the benchmark uses, so a web answer isn't marked wrong for a different-but-valid definition.
+CONVENTIONS = (
+    "Conventions: use split/dividend-adjusted daily closes (so returns are total returns); a period "
+    "like 'in 2023' runs from the last close before it (2022-12-30) to the last close in it; daily "
+    "returns are simple returns; annualized volatility = standard deviation of daily returns x sqrt(252); "
+    "Sharpe ratio uses a 0% risk-free rate unless stated; beta is versus SPY on daily returns; "
+    "maximum drawdown is the largest peak-to-trough decline. "
+)
+WEB_SYSTEM = ("You are a financial analyst with web search and web fetch. Use the web to find or "
+              "compute the figures the question needs; you may fetch historical price data. "
+              + CONVENTIONS + "If it asks for a number or a ticker, always give a specific one "
+              "(your best estimate if unsure). " + FORMAT_RULES)
 
 METRIC_LABEL = {
     "total_return": "Total return", "annualized_return": "Annualized return (CAGR)",
@@ -70,6 +83,7 @@ class RunResult:
     models: list = field(default_factory=list)
     tool_calls: list = field(default_factory=list)
     error: str | None = None
+    web_searches: int = 0
 
     def to_dict(self):
         return asdict(self)
@@ -133,6 +147,8 @@ def run(system: str, query: str, mock: bool | None = None) -> RunResult:
             answer = llm.chat(llm.SMALL_MODEL, NO_TOOL_SYSTEM, query, usage, mock)
         elif system == "tool_llm_only":
             answer = _tool_llm(query, usage, mock)
+        elif system == "web_llm_only":
+            answer = llm.chat_with_web(llm.LARGE_MODEL, WEB_SYSTEM, query, usage, mock)
         else:
             raise ValueError(f"unknown system {system!r}; choose from {SYSTEMS}")
     except Exception as e:
@@ -140,7 +156,8 @@ def run(system: str, query: str, mock: bool | None = None) -> RunResult:
     latency = time.perf_counter() - t0
     return RunResult(system, query, answer, route_name, reason, round(latency, 4),
                      usage.llm_calls, usage.input_tokens, usage.output_tokens,
-                     round(usage.cost, 6), usage.models, usage.tool_calls, error)
+                     round(usage.cost, 6), usage.models, usage.tool_calls, error,
+                     web_searches=usage.web_searches)
 
 
 if __name__ == "__main__":

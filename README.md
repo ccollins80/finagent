@@ -4,6 +4,29 @@ CS 6220 project. FinAgent routes each financial query to the cheapest execution 
 answer it correctly (deterministic tool → small LLM → tool-augmented LLM), and is evaluated
 against FinGPT and FinRobot on accuracy, latency and inference cost.
 
+## Results (all 160 questions, graded)
+
+| System | Accuracy | Cost / query | Latency |
+|---|---|---|---|
+| **FinAgent** | **100%** | **$0.0118** | **2.2 s** |
+| Opus 5.5 + tools, every query | 100% | $0.0311 | 4.9 s |
+| Opus 5.5 + web search (20-question subset, ≤5 searches + 5 fetches) | 65% | $0.1783 | 21.4 s |
+| Opus 5.5, no tools | 51.2% | $0.0131 | 6.6 s |
+| Haiku 5.5, no tools | 31.9% | $0.0003 | 3.0 s |
+| Llama-2-7B base (FinGPT adapter off) | 8.8% | ~$0.0006* | 6.1 s |
+| FinGPT `fingpt-mt_llama2-7b_lora` (2 prompt formats) | 0% | ~$0.0001* | 0.3–1.4 s |
+
+\* GPU time on a Colab T4 × an assumed $0.35/h. Source: `results/external-20261122-204059/`.
+FinAgent matches the accuracy ceiling at 62% lower cost; it beats every other system at p < 0.0001
+(exact McNemar test). FinGPT answered only with classification labels ("Yes", "No", "neutral").
+
+Web search: 18 of 20 answers said they were estimates (daily price series couldn't be downloaded);
+on the same 17 auto-graded questions it scored 11 vs 9 for Opus with no tools, at ~15x the cost.
+Uncapped pilot (5 questions, $1.05/question): `results/20261122-224234/`.
+
+**Verify everything offline:** `.venv\Scripts\python selfcheck.py` (25 checks, no API key needed).
+Web baseline (opt-in, expensive): `run_eval.py --systems web_llm_only --sample 20 --into results\<run>`.
+
 ## Setup
 
 ```powershell

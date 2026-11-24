@@ -29,6 +29,7 @@ NEUTRAL = "#8a8984"
 LABELS = {
     "finagent": "FinAgent (routed)",
     "tool_llm_only": "Opus + tools, every query",
+    "web_llm_only": "Opus + web search (20-q subset)",
     "large_only": "Opus, no tools",
     "small_only": "Haiku, no tools",
     "fingpt": "FinGPT (default prompt)",
@@ -41,6 +42,7 @@ LABELS = {
 LABEL_POS = {  # (offset in points, horizontal align, vertical align)
     "finagent": ((-12, -4), "right", "center"),
     "fingpt": ((-6, 9), "left", "bottom"),
+    "web_llm_only": ((-12, -4), "right", "center"),  # label left: the right edge is the axis limit
 }
 SELF_HOSTED = {"fingpt", "fingpt_qa", "llama2_base"}
 
@@ -52,7 +54,9 @@ def main(run_dir: Path):
     pts = [(s, max(c, 1e-5), a) for s, c, a in pts]  # log axis: floor zero-cost points
     names = {s for s, _, _ in pts}
 
-    plt.rcParams.update({"font.family": "sans-serif", "font.size": 11})
+    # Times New Roman to match the workshop deck; falls back to other serif faces if missing
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+                         "font.size": 12})
     fig, ax = plt.subplots(figsize=(8, 5), dpi=160)
     fig.patch.set_facecolor(SURFACE)
     ax.set_facecolor(SURFACE)
@@ -70,7 +74,8 @@ def main(run_dir: Path):
             continue  # shares one label with the default-prompt point (both 0%)
         if s == "fingpt" and "fingpt_qa" in names:
             label, cost_txt = "FinGPT (2 prompts)", "≤$0.00014"
-        ax.annotate(f"{label}\n{a:.0%} · {cost_txt}/query",
+        per = "" if s == "fingpt" and "fingpt_qa" in names else "/query"
+        ax.annotate(f"{label}\n{a:.0%} · {cost_txt}{per}",
                     (c, a), xytext=offset, textcoords="offset points",
                     ha=ha, va=va, fontsize=10, color=TEXT if hi else TEXT_2,
                     fontweight="bold" if hi else "normal")
