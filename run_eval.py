@@ -80,7 +80,7 @@ def summarise(system, records):
     }
     if any(r.get("web_searches") for r in records):
         row["mean_web_searches"] = statistics.mean(r.get("web_searches", 0) for r in records)
-    if system == "finagent":
+    if system in ("finagent", "finagent_v2"):
         routes = Counter(r["route"] for r in records)
         row["routes"] = dict(routes)
         row["router_accuracy"] = sum(r["route"] == r["expected_route"] for r in records) / len(records)

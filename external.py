@@ -59,11 +59,14 @@ def import_(from_run: Path, adds: list[str], gpu_hourly: list[str]):
         name, path = spec.split("=", 1)
         answers = {json.loads(l)["id"]: json.loads(l) for l in Path(path).open(encoding="utf-8")}
         missing = set(subset) - set(answers)
-        if missing:
-            print(f"  WARNING {name}: {len(missing)} subset queries have no answer (scored as errors)")
+        if missing:  # e.g. a runner given --every 4: those questions simply weren't asked
+            print(f"  NOTE {name}: answered {len(subset) - len(missing)} of {len(subset)} subset questions; "
+                  f"only those are included (paired tests use the overlap)")
         recs = []
         for qid in subset:
-            a = answers.get(qid, {})
+            if qid not in answers:
+                continue
+            a = answers[qid]
             lat = float(a.get("latency_s", 0.0))
             cost = a.get("cost_usd")
             if cost is None and name in rates:
@@ -75,7 +78,8 @@ def import_(from_run: Path, adds: list[str], gpu_hourly: list[str]):
                 "llm_calls": a.get("llm_calls", 1 if a else 0),
                 "input_tokens": a.get("input_tokens", 0), "output_tokens": a.get("output_tokens", 0),
                 "cost_usd": float(cost or 0.0), "models": [a.get("model", name)], "tool_calls": [],
-                "error": None if a else "no answer", "id": qid, "category": it["category"],
+                "error": a.get("error"),  # a runner-side failure (e.g. API error) is excluded, not graded wrong
+                "id": qid, "category": it["category"],
                 "answer_type": it["answer_type"], "expected_route": it["expected_route"],
                 "correct": None,
             })

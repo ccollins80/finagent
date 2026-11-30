@@ -16,3 +16,12 @@ coding/
 
 # Exported presentation decks (kept out of the repository)
 *.pptx
+
+# Local caches created by AutoGen / FinRobot
+.cache/
+
+# Run logs (FinRobot prints full agent transcripts)
+*.log
+
+# FinRobot full agent transcripts (large; for auditing answers locally)
+finrobot_transcripts/

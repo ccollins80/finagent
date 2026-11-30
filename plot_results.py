@@ -28,8 +28,10 @@ NEUTRAL = "#8a8984"
 
 LABELS = {
     "finagent": "FinAgent (routed)",
+    "finagent_v2": "FinAgent v2 (Haiku on route 3)",
     "tool_llm_only": "Opus + tools, every query",
     "web_llm_only": "Opus + web search (20-q subset)",
+    "small_tool_llm": "Haiku + tools, every query",
     "large_only": "Opus, no tools",
     "small_only": "Haiku, no tools",
     "fingpt": "FinGPT (default prompt)",
@@ -41,6 +43,10 @@ LABELS = {
 
 LABEL_POS = {  # (offset in points, horizontal align, vertical align)
     "finagent": ((-12, -4), "right", "center"),
+    # the 100% row is crowded once the Haiku variants are added: put those labels below their points
+    "finagent_v2": ((-4, -10), "left", "top"),
+    "small_tool_llm": ((4, -30), "left", "top"),
+    "large_only": ((-12, -4), "right", "center"),
     "fingpt": ((-6, 9), "left", "bottom"),
     "web_llm_only": ((-12, -4), "right", "center"),  # label left: the right edge is the axis limit
 }
@@ -68,6 +74,8 @@ def main(run_dir: Path):
         # FinAgent's label sits to the LEFT (it shares the 100% row with the Opus + tools point);
         # FinGPT's default-prompt label sits ABOVE (it shares the 0% row with the Q&A-prompt point).
         offset, ha, va = LABEL_POS.get(s, ((10, -4), "left", "center"))
+        if s == "finagent" and names & {"finagent_v2", "small_tool_llm"}:
+            offset, ha, va = (-4, -12), "left", "top"
         cost_txt = f"${c:.4f}" if c >= 0.001 else f"${c:.5f}"
         label = LABELS.get(s, s)
         if s == "fingpt_qa" and "fingpt" in names:

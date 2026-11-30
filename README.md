@@ -27,6 +27,46 @@ Uncapped pilot (5 questions, $1.05/question): `results/20261122-224234/`.
 **Verify everything offline:** `.venv\Scripts\python selfcheck.py` (25 checks, no API key needed).
 Web baseline (opt-in, expensive): `run_eval.py --systems web_llm_only --sample 20 --into results\<run>`.
 
+## Extra baselines (opt-in)
+
+**Haiku + tools** (`small_tool_llm`): Claude Haiku 5.5 with the same 10 tools and prompt as
+Opus + tools, on every question. Tests whether the cheap model is usable for the tool route.
+
+```powershell
+.venv\Scripts\python run_eval.py --systems small_tool_llm --into results\external-20261122-204059
+```
+
+**FinRobot** (V0, AutoGen `Market_Analyst` agent with its own yfinance tool, OpenAI models).
+It needs Python 3.10/3.11, so it has its own environment at `C:\Users\Cameron Collins\.venvs\finrobot`
+(built from conda-forge; only the runtime packages FinRobot imports were installed). Put your OpenAI
+key in `OAI_CONFIG_LIST` (git-ignored), then from this folder:
+
+```powershell
+& "C:\Users\Cameron Collins\.venvs\finrobot\python.exe" baselines\run_finrobot.py --subset benchmark\external_subset.jsonl --model gpt-4o --limit 3
+& "C:\Users\Cameron Collins\.venvs\finrobot\python.exe" baselines\run_finrobot.py --subset benchmark\external_subset.jsonl --model gpt-4o --every 4
+.venv\Scripts\python external.py import --from-run results\external-20261122-204059 --add finrobot=finrobot_answers.jsonl
+```
+
+`--every 4` runs a proportional 40-question sample; the runner resumes if interrupted and retries questions that
+hit OpenAI rate limits.
+
+**FinAgent v2** (`finagent_v2`): the same router, but route 3 (tool-augmented LLM) uses Haiku
+instead of Opus -- motivated by Haiku + tools matching Opus + tools on computation.
+
+```powershell
+.venv\Scripts\python run_eval.py --systems finagent_v2 --into results\external-20261130-103008
+```
+
+Results (`results/external-20261130-103008`, all systems on the same 160 questions; FinRobot on 40):
+
+| system | accuracy | cost / query | latency |
+|---|---|---|---|
+| FinAgent (Opus on route 3) | 100.0% | $0.0118 | 2.21s |
+| FinAgent v2 (Haiku on route 3) | 98.8% (2 judge misses on interpretation) | $0.0003 | 0.94s |
+| Haiku + tools, every query | 97.5% | $0.0007 | 1.98s |
+| Opus + tools, every query | 100.0% | $0.0311 | 4.91s |
+| FinRobot (GPT-4o) | 47.5% | $0.0971 | 4.70s |
+
 ## Setup
 
 ```powershell

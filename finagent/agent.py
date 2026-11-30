@@ -5,6 +5,8 @@ Systems:
   large_only     high-capability LLM for every query, no tools   (baseline 1)
   small_only     small LLM for every query, no tools             (baseline 2)
   tool_llm_only  high-capability LLM WITH tools for every query  (baseline 3)
+  web_llm_only   Opus with web search + fetch, no FinAgent tools (opt-in extra)
+  small_tool_llm small LLM (Haiku) WITH the same tools for every query (opt-in extra)
 
 Every run returns a RunResult with the answer plus latency, tokens, cost and model calls.
 """
@@ -18,8 +20,11 @@ from .data import load_prices
 from .router import route
 from .tools import TOOL_SPECS, available_tickers, call_tool
 
-SYSTEMS = ("finagent", "large_only", "small_only", "tool_llm_only", "web_llm_only")
-DEFAULT_SYSTEMS = SYSTEMS[:4]  # web_llm_only is opt-in: it is the most expensive per query
+SYSTEMS = ("finagent", "large_only", "small_only", "tool_llm_only", "web_llm_only", "small_tool_llm",
+           "finagent_v2")
+DEFAULT_SYSTEMS = SYSTEMS[:4]  # the rest are opt-in extras
+# finagent_v2: same router, but route 3 (tool-augmented LLM) uses Haiku instead of Opus.
+# Motivated by the small_tool_llm baseline: with the tools, Haiku matched Opus on computation.
 
 
 def _dataset_note() -> str:
@@ -116,9 +121,10 @@ def _small_llm(query, usage, mock) -> str:
     return llm.chat(llm.SMALL_MODEL, SMALL_SYSTEM, query, usage, mock)
 
 
-def _tool_llm(query, usage, mock) -> str:
+def _tool_llm(query, usage, mock, model=None) -> str:
+    """Tool-augmented LLM. Default Opus (FinAgent's route 3); small_tool_llm passes Haiku."""
     system = TOOL_SYSTEM.format(dataset=_dataset_note())
-    return llm.chat_with_tools(llm.LARGE_MODEL, system, query, TOOL_SPECS, call_tool, usage, mock)
+    return llm.chat_with_tools(model or llm.LARGE_MODEL, system, query, TOOL_SPECS, call_tool, usage, mock)
 
 
 # ------------------------------------------------------------------- systems
@@ -128,7 +134,8 @@ def run(system: str, query: str, mock: bool | None = None) -> RunResult:
     t0 = time.perf_counter()
     route_name, reason, error, answer = system, "", None, ""
     try:
-        if system == "finagent":
+        if system in ("finagent", "finagent_v2"):
+            tool_model = llm.SMALL_MODEL if system == "finagent_v2" else llm.LARGE_MODEL
             d = route(query)
             route_name, reason = d.route, d.reason
             if d.route == "tool_only":
@@ -136,17 +143,19 @@ def run(system: str, query: str, mock: bool | None = None) -> RunResult:
                     answer = _tool_only(d.plan, usage)
                 except Exception as e:  # e.g. date outside dataset -> escalate
                     route_name, reason = "tool_llm", f"escalated: tool_only failed ({e})"
-                    answer = _tool_llm(query, usage, mock)
+                    answer = _tool_llm(query, usage, mock, model=tool_model)
             elif d.route == "small_llm":
                 answer = _small_llm(query, usage, mock)
             else:
-                answer = _tool_llm(query, usage, mock)
+                answer = _tool_llm(query, usage, mock, model=tool_model)
         elif system == "large_only":
             answer = llm.chat(llm.LARGE_MODEL, NO_TOOL_SYSTEM, query, usage, mock)
         elif system == "small_only":
             answer = llm.chat(llm.SMALL_MODEL, NO_TOOL_SYSTEM, query, usage, mock)
         elif system == "tool_llm_only":
             answer = _tool_llm(query, usage, mock)
+        elif system == "small_tool_llm":
+            answer = _tool_llm(query, usage, mock, model=llm.SMALL_MODEL)
         elif system == "web_llm_only":
             answer = llm.chat_with_web(llm.LARGE_MODEL, WEB_SYSTEM, query, usage, mock)
         else:

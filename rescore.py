@@ -16,7 +16,7 @@ from pathlib import Path
 from finagent.scoring import score
 from run_eval import QUERIES, summarise, to_markdown
 
-ORDER = ("finagent", "tool_llm_only", "web_llm_only", "large_only", "small_only",
+ORDER = ("finagent", "finagent_v2", "tool_llm_only", "small_tool_llm", "web_llm_only", "large_only", "small_only",
          "llama2_base", "fingpt", "fingpt_qa", "finrobot")
 
 

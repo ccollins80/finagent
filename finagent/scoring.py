@@ -20,13 +20,17 @@ from __future__ import annotations
 import re
 
 _NUM = re.compile(r"(?<![A-Za-z])(-|−)?\$?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*"
-                  r"(%|percent|pp|percentage points?)?", re.IGNORECASE)
+                  r"(%|percentage points?|percent|pp)?", re.IGNORECASE)  # longest first: "percent" must not eat "percentage"
 
 # Direction stated in words right before an unsigned number: "lost 8.82%", "fell by 12%".
 _NEG_BEFORE = re.compile(r"\b(lost|lose|loss|fell|fall|falling|declined?|decline of|dropped|drop of|"
                          r"down|decreased?|negative)\b[^.\d\-−]{0,20}$", re.IGNORECASE)
 # ... or right after a percentage-point figure: "20.02 percentage points lower".
 _NEG_AFTER_PP = re.compile(r"^\W{0,3}(lower|less|smaller|below|behind|worse)\b", re.IGNORECASE)
+# ... or shortly before one: "was lower than V's by about 20.02 percentage points".
+# Only applied to percentage-point figures, so "lower volatility of 25%" can't flip a sign.
+_NEG_BEFORE_PP = re.compile(r"\b(lower|less|smaller|below|behind|worse|trailed|underperformed)\b[^.\d]{0,40}$",
+                            re.IGNORECASE)
 _LIST_LINE = re.compile(r"^\s*([-*•|]|\d+[.)]\s|#)")
 
 
@@ -56,7 +60,8 @@ def extract_numbers(text: str, unitless_is_pp: bool = False) -> list[float]:
         val = float(whole.replace(",", "") + ("." + frac if frac else ""))
         negative = bool(sign) or bool(_NEG_BEFORE.search(text[max(0, m.start() - 30):m.start()]))
         is_pp = bool(unit) and unit.lower().startswith(("pp", "percentage"))
-        if not negative and is_pp and _NEG_AFTER_PP.search(text[m.end():m.end() + 15]):
+        if not negative and is_pp and (_NEG_AFTER_PP.search(text[m.end():m.end() + 15])
+                                       or _NEG_BEFORE_PP.search(text[max(0, m.start() - 60):m.start()])):
             negative = True
         if negative:
             val = -val
