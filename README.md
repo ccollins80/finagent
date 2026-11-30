@@ -47,17 +47,17 @@ key in `OAI_CONFIG_LIST` (git-ignored), then from this folder:
 .venv\Scripts\python external.py import --from-run results\external-20261122-204059 --add finrobot=finrobot_answers.jsonl
 ```
 
-`--every 4` runs a proportional 40-question sample; the runner resumes if interrupted and retries questions that
+`--every 4` runs a proportional 40-question sample (drop it for all 160); the runner resumes if interrupted and retries questions that
 hit OpenAI rate limits.
 
 **FinAgent v2** (`finagent_v2`): the same router, but route 3 (tool-augmented LLM) uses Haiku
 instead of Opus -- motivated by Haiku + tools matching Opus + tools on computation.
 
 ```powershell
-.venv\Scripts\python run_eval.py --systems finagent_v2 --into results\external-20261130-103008
+.venv\Scripts\python run_eval.py --systems finagent_v2 --into results\external-20261130-115640
 ```
 
-Results (`results/external-20261130-103008`, all systems on the same 160 questions; FinRobot on 40):
+Results (`results/external-20261130-115640`, all systems on the same 160 questions; web search on 20):
 
 | system | accuracy | cost / query | latency |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Results (`results/external-20261130-103008`, all systems on the same 160 questio
 | FinAgent v2 (Haiku on route 3) | 98.8% (2 judge misses on interpretation) | $0.0003 | 0.94s |
 | Haiku + tools, every query | 97.5% | $0.0007 | 1.98s |
 | Opus + tools, every query | 100.0% | $0.0311 | 4.91s |
-| FinRobot (GPT-4o) | 47.5% | $0.0971 | 4.70s |
+| FinRobot (GPT-4o) | 35.0% (11 context overflows) | $0.1011 | 5.14s |
 
 ## Setup
 
