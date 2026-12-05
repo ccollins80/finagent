@@ -82,6 +82,11 @@ Size = lines in the package's installed Python files (blank lines and comments i
 installed versions below. Compiled C/C++/Cython parts are not counted, so NumPy, pandas and pyarrow are
 much larger than shown.
 
+† FinGPT and the Hugging Face libraries ran on Colab and are not installed locally, so their size is an
+estimate: GitHub's per-language byte count for the whole repository (December 2026) divided by 36 bytes per
+line, the average measured across the installed packages above (range 34.5–41.3). These counts cover the whole
+repository, including tests and examples, so they are not directly comparable to the installed-package counts.
+
 | Package | URL | Language | Size (Python lines) | Used for |
 |---|---|---|---|---|
 | yfinance 1.8.0 | https://github.com/ranaroussi/yfinance | Python | 14,575 | Download adjusted daily closes (once; cached) |
@@ -94,9 +99,11 @@ much larger than shown.
 | FinRobot 0.1.5 | https://github.com/AI4Finance-Foundation/FinRobot | Python | 3,207 | Baseline agent (Market_Analyst) |
 | AutoGen (pyautogen 0.2.35) | https://github.com/microsoft/autogen | Python | 26,470 | Agent framework FinRobot runs on |
 | OpenAI Python SDK 3.60.0 | https://github.com/openai/openai-python | Python | 246,576 | GPT-4o calls made by FinRobot |
-| FinGPT (`fingpt-mt_llama2-7b_lora`) | https://github.com/AI4Finance-Foundation/FinGPT | Python | not measured (run on Colab) | Baseline fine-tuned financial LLM |
+| FinGPT (`fingpt-mt_llama2-7b_lora`) | https://github.com/AI4Finance-Foundation/FinGPT | Python, Jupyter | ≈ 37,000 Python (estimate†), plus 4.9 MB of notebooks | Baseline fine-tuned financial LLM |
 | Llama-2-7B | https://huggingface.co/meta-llama/Llama-2-7b-hf | model weights | n/a | FinGPT's base model |
-| transformers, PEFT, bitsandbytes | https://github.com/huggingface/transformers · https://github.com/huggingface/peft · https://github.com/bitsandbytes-foundation/bitsandbytes | Python, CUDA | not measured (run on Colab) | Loading FinGPT in 4-bit |
+| transformers | https://github.com/huggingface/transformers | Python | ≈ 2,300,000 (estimate†) | Loading Llama-2 and FinGPT on Colab |
+| PEFT | https://github.com/huggingface/peft | Python | ≈ 170,000 (estimate†) | Applying FinGPT's LoRA adapter |
+| bitsandbytes | https://github.com/bitsandbytes-foundation/bitsandbytes | Python, CUDA, C++ | ≈ 21,000 Python + ≈ 11,000 CUDA/C++ (estimate†) | 4-bit quantization on the Colab T4 |
 
 **Datasets**
 
