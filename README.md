@@ -67,6 +67,60 @@ Results (`results/external-20261130-115640`, all systems on the same 160 questio
 | Opus + tools, every query | 100.0% | $0.0311 | 4.91s |
 | FinRobot (GPT-4o) | 35.0% (11 context overflows) | $0.1011 | 5.14s |
 
+## Code deliverable (G18.Code)
+
+| Item | Where |
+|---|---|
+| Source code | `finagent/` (agent), `benchmark/` (generator + question sets), `baselines/` (FinGPT notebook, FinRobot runner), top-level scripts (`run_eval.py`, `judge.py`, `rescore.py`, `external.py`, `plot_results.py`, `test_router.py`, `selfcheck.py`, `app.py`). About 2,400 lines of Python. |
+| Executable code | Python, run from source after `pip install -r requirements.txt` (see Setup). Entry points: `python -m finagent.agent "<question>"`, `python run_eval.py`, `streamlit run app.py`, `python selfcheck.py` (offline, no API key). Price data is included (`data/prices.parquet`), so nothing needs downloading. |
+| Read me | This file |
+| Repository | https://github.com/ccollins80/finagent |
+
+## Open-source packages, datasets and measurement tools
+
+Size = lines in the package's installed Python files (blank lines and comments included), measured on the
+installed versions below. Compiled C/C++/Cython parts are not counted, so NumPy, pandas and pyarrow are
+much larger than shown.
+
+| Package | URL | Language | Size (Python lines) | Used for |
+|---|---|---|---|---|
+| yfinance 1.8.0 | https://github.com/ranaroussi/yfinance | Python | 14,575 | Download adjusted daily closes (once; cached) |
+| pandas 3.1.1 | https://github.com/pandas-dev/pandas | Python, C, Cython | 710,334 | Price tables, returns, rolling windows |
+| NumPy 2.5.5 | https://github.com/numpy/numpy | Python, C | 244,305 | Statistics in the tools |
+| pyarrow 26.0.1 | https://github.com/apache/arrow | Python, C++ | 79,865 | Parquet cache |
+| matplotlib 3.11.2 | https://github.com/matplotlib/matplotlib | Python, C++ | 200,599 | Accuracy-vs-cost chart |
+| Streamlit 1.67.0 | https://github.com/streamlit/streamlit | Python, TypeScript | 140,219 | Demo app |
+| Anthropic Python SDK 2.12.0 | https://github.com/anthropics/anthropic-sdk-python | Python | 199,920 | Claude Haiku / Opus (agent) and Sonnet (judge) |
+| FinRobot 0.1.5 | https://github.com/AI4Finance-Foundation/FinRobot | Python | 3,207 | Baseline agent (Market_Analyst) |
+| AutoGen (pyautogen 0.2.35) | https://github.com/microsoft/autogen | Python | 26,470 | Agent framework FinRobot runs on |
+| OpenAI Python SDK 3.60.0 | https://github.com/openai/openai-python | Python | 246,576 | GPT-4o calls made by FinRobot |
+| FinGPT (`fingpt-mt_llama2-7b_lora`) | https://github.com/AI4Finance-Foundation/FinGPT | Python | not measured (run on Colab) | Baseline fine-tuned financial LLM |
+| Llama-2-7B | https://huggingface.co/meta-llama/Llama-2-7b-hf | model weights | n/a | FinGPT's base model |
+| transformers, PEFT, bitsandbytes | https://github.com/huggingface/transformers · https://github.com/huggingface/peft · https://github.com/bitsandbytes-foundation/bitsandbytes | Python, CUDA | not measured (run on Colab) | Loading FinGPT in 4-bit |
+
+**Datasets**
+
+| Dataset | Size | Description |
+|---|---|---|
+| `data/prices.parquet` | 1,255 trading days × 26 tickers, 255 KB | Adjusted daily closes, 2021-01-04 to 2025-12-31, 25 large-cap stocks + SPY, from Yahoo Finance via yfinance |
+| `benchmark/queries.jsonl` | 160 questions, 76 KB | 80 quantitative, 40 multi-step, 24 interpretation, 16 mixed; ground truth computed by `tools.py`; fields described under Layout |
+| `benchmark/heldout_router.jsonl` | 20 questions | Hand-written questions not from the templates, for testing the router |
+| `benchmark/external_subset.jsonl` | 160 questions | Export of the benchmark used to run FinGPT and FinRobot on identical questions |
+| `results/out_of_scope_examples.json` | 2 questions | Live tests outside the data (a ticker not in the cache, a date after 2025) |
+
+**Measurement tools**
+
+| Tool | What it measures |
+|---|---|
+| `run_eval.py` | Runs systems over the benchmark; logs answer, route, latency, LLM calls, tokens and cost per question |
+| `finagent/llm.py` | Per-call token, latency and cost accounting at API list prices |
+| `finagent/scoring.py` | Auto-grades numeric and ticker answers (headline only, with tolerances) |
+| `judge.py` | Claude Sonnet 5.5 grades interpretation answers against a two-criterion rubric |
+| `rescore.py` | Re-grades saved runs for free; exact McNemar test between systems |
+| `test_router.py` | Router accuracy on the held-out questions |
+| `plot_results.py` | Accuracy vs cost chart |
+| `selfcheck.py` | Offline checks of data, tools, parser, router and scorer |
+
 ## Setup
 
 ```powershell
